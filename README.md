@@ -1,2 +1,3 @@
-# Advent-of-Code-2026
-My attempt of the advent of code 2026.
+# Advent of Code 2026
+
+This is my set of solutions to the advent of code 
