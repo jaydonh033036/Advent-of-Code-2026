@@ -8,7 +8,16 @@ fn read_file (file_name : &str) -> String {
 }
 
 fn main() {
-    let file_contents = read_file("files/test.txt");
 
-    println!("{}", file_contents);
+    println!("Hello, world!");
 }
+
+//let file_contents = read_file("files/test.txt");
+//
+//let contents_str: Vec<&str> = file_contents
+//.lines().collect();
+//
+//let contents_int: Vec<u64> = file_contents
+//.lines()
+//.map(|line| line.trim().parse().unwrap())
+//.collect();
