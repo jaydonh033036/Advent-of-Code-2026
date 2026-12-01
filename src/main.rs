@@ -12,7 +12,9 @@ fn read_file (file_name : &str) -> String {
 fn main() {
     let file_contents = read_file("files/day01.txt");
 
-    day01::part_1(file_contents);
+    let (part_1, part_2) = day01::solution(file_contents);
+    println!("Part 1: {}", part_1);
+    println!("Part 2: {}", part_2);
 }
 
 //let file_contents = read_file("files/test.txt");

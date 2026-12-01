@@ -16,11 +16,11 @@ fn hash_map_ids (id_vals: Vec<u64>) -> HashMap<u64, u64> {
     id_amounts
 }
 
-fn max_3 (id_amounts : HashMap<u64, u64>) -> [u64; 3] {
+fn max_3 (id_amounts : &HashMap<u64, u64>) -> [u64; 3] {
     let mut max_ids : [u64; 3] = [0; 3];
     let mut max_counts: [u64; 3] = [0; 3];
 
-    for (id, amount) in id_amounts {
+    for (&id, &amount) in id_amounts {
 
         if amount > max_counts[2] {
             max_ids[0] = max_ids[1];
@@ -48,17 +48,56 @@ fn max_3 (id_amounts : HashMap<u64, u64>) -> [u64; 3] {
     max_ids
 }
 
-pub fn part_1 (input : String) -> () {
+fn min_3 (id_amounts : &HashMap<u64, u64>) -> [u64; 3] {
+    let mut max_ids : [u64; 3] = [10000; 3];
+    let mut max_counts: [u64; 3] = [10000; 3];
+
+    for (&id, &amount) in id_amounts {
+
+        if amount < max_counts[2] {
+            max_ids[0] = max_ids[1];
+            max_ids[1] = max_ids[2];
+            max_ids[2] = id;
+
+            max_counts[0] = max_counts[1];
+            max_counts[1] = max_counts[2];
+            max_counts[2] = amount;
+        }
+        else if amount < max_counts[1] {
+            max_ids[0] = max_ids[1];
+            max_ids[1] = id;
+
+            max_counts[0] = max_counts[1];
+            max_counts[1] = amount;
+        }
+        else if amount < max_counts[0] {
+            max_ids[0] = id;
+
+            max_counts[0] = amount;
+        }
+    }
+
+    max_ids
+}
+
+pub fn solution (input : String) -> (u64, u64) {
     let data = format_data(input);
 
     let id_amounts = hash_map_ids(data);
 
-    let max_ids = max_3(id_amounts);
+    let max_ids = max_3(&id_amounts);
 
-    let mut prod : u64 = 1;
+    let min_ids = min_3(&id_amounts);
+
+    let mut max_prod: u64 = 1;
     for id in max_ids {
-        prod *= id;
+        max_prod *= id;
     }
 
-    println!("{}", prod);
+    let mut min_prod: u64 = 1;
+    for id in min_ids {
+        min_prod *= id;
+    }
+
+    (max_prod, min_prod)
 }
