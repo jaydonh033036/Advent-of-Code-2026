@@ -15,3 +15,9 @@ I will document my chosen solution in the README as I complete this journey.
 ## Code
 
 I have chosen to read the files from the `main.rs` since this is the same function each time, however formatting the file will be done from within each day file.
+
+### Day 1
+
+I formatted the data into a `Vec<u64>`. Once I had this I looped through the entire array of ID values and added each new one to a hashmap of the id number and the number of times it appeared. Once I had this hashmap I looped through the hashmap and checked the number of appearances against a list of the top/bottom 3 IDs. I then added and shifted the checked ID, once the entire hashmap was iterated I returned the product of the ID values.
+
+This solution is $O(n\times m)$ time complexity, where $n$ is the number of IDs and $m$ is the number of unique IDs.
