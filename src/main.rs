@@ -1,3 +1,5 @@
+mod day01;
+
 use std::fs;
 
 fn read_file (file_name : &str) -> String {
@@ -8,8 +10,9 @@ fn read_file (file_name : &str) -> String {
 }
 
 fn main() {
+    let file_contents = read_file("files/day01.txt");
 
-    println!("Hello, world!");
+    day01::part_1(file_contents);
 }
 
 //let file_contents = read_file("files/test.txt");
