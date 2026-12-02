@@ -20,4 +20,12 @@ I have chosen to read the files from the `main.rs` since this is the same functi
 
 I formatted the data into a `Vec<u64>`. Once I had this I looped through the entire array of ID values and added each new one to a hashmap of the id number and the number of times it appeared. Once I had this hashmap I looped through the hashmap and checked the number of appearances against a list of the top/bottom 3 IDs. I then added and shifted the checked ID, once the entire hashmap was iterated I returned the product of the ID values.
 
-This solution is $O(n\times m)$ time complexity, where $n$ is the number of IDs and $m$ is the number of unique IDs.
+This solution is $O(n + m)$ time complexity, where $n$ is the number of IDs and $m$ is the number of unique IDs.
+
+### Day 2
+
+I left the puzzle input as a single string and looped through the characters. Today I chose again to use a hashmap to assign each character a relative position from 0 to 5. For the first part I just had to figure out the distance between a current position and the position before it and add that to a running total of the distance moved. This had 2 possibilities, either the current position had a greater index and I could use $d=f-i$, where $d$ is the distance moved, $f$ is the end position and $i$ is the start position. Or if $i>f$ we use $d=6-i+f$.
+
+The second part I decided to use a fixed list where the indexes were the relative positions and the value is the number of times they appear. I looped through the string to create this list and once I had it I looped through backwards: $0,5,4,3,2,1$. at each index I checked if there were any values, if there were I would add the distance traveled to get from the previous and then $6\times$ the amount of that value. If the distance was updated then the previous position was also updated.
+
+Part 1 has an $O(n)$ time complexity and part 2 has $O(n+6)\approx O(n)$ the same as yesterday, but with a fixed $m$ this time.
