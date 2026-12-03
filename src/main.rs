@@ -1,4 +1,4 @@
-mod day02;
+mod day03;
 
 use std::fs;
 
@@ -10,9 +10,9 @@ fn read_file (file_name : &str) -> String {
 }
 
 fn main() {
-    println!("Day 2:");
-    let file_contents = read_file("files/day02.txt");
-    let (part_1, part_2) = day02::solution(file_contents);
+    println!("Day 3:");
+    let file_contents = read_file("files/day03.txt");
+    let (part_1, part_2) = day03::solution(file_contents);
     println!("Part 1: {}", part_1);
     println!("Part 2: {}\n", part_2);
 

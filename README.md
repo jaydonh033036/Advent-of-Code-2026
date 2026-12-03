@@ -29,3 +29,11 @@ I left the puzzle input as a single string and looped through the characters. To
 The second part I decided to use a fixed list where the indexes were the relative positions and the value is the number of times they appear. I looped through the string to create this list and once I had it I looped through backwards: $0,5,4,3,2,1$. at each index I checked if there were any values, if there were I would add the distance traveled to get from the previous and then $6\times$ the amount of that value. If the distance was updated then the previous position was also updated.
 
 Part 1 has an $O(n)$ time complexity and part 2 has $O(n+6)\approx O(n)$ the same as yesterday, but with a fixed $m$ this time.
+
+## Day 3
+
+Formatting today's puzzle input proved harder than expected, I chose to map each map point to a boolean value, true for tree and false for ground.
+
+My solution to part 1 looped through the entire grid and if a value was a tree it would then check the rest of the row to see if that was also a tree. If it is then it checks the positions at what would be the other 2 corners to see if they are also trees. This solution runs in $O(n^3)$ time, where $n$ is the side length.
+
+For part 2 I used a similar method but this time I had to check the entire rest of the grid, increasing it to $O(n^4)$. I am not very happy with this time complexity, but I cannot think of how to reduce it.
