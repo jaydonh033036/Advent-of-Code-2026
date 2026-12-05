@@ -30,10 +30,18 @@ The second part I decided to use a fixed list where the indexes were the relativ
 
 Part 1 has an $O(n)$ time complexity and part 2 has $O(n+6)\approx O(n)$ the same as yesterday, but with a fixed $m$ this time.
 
-## Day 3
+### Day 3
 
 Formatting today's puzzle input proved harder than expected, I chose to map each map point to a boolean value, true for tree and false for ground.
 
 My solution to part 1 looped through the entire grid and if a value was a tree it would then check the rest of the row to see if that was also a tree. If it is then it checks the positions at what would be the other 2 corners to see if they are also trees. This solution runs in $O(n^3)$ time, where $n$ is the side length.
 
 For part 2 I used a similar method but this time I had to check the entire rest of the grid, increasing it to $O(n^4)$. I am not very happy with this time complexity, but I cannot think of how to reduce it.
+
+### Day 4
+
+Today I formatted the input in two different ways for the different parts, for part 1 I used a 'Vec<Vec<char>>', for part 2 I simply used a `Vec<char>` with all the rows joined. I trimmed all the leading and trailing ?s to make it easier, since this loses no generality.
+
+Today proved to be difficult conceptually, once I figured out the solution it became clear how to implement it. I started by considering a set of length 1 and then comparing this to each of the values in the rest of the barcode, if there were any mismatches I would move on. For a string of length 2, the first place would be the first value at the start of the barcode and the second would be a wildcard, as I compared I filled in any wildcards in the testing pattern. This meant that I could find the solution in $O(n)$ time, where $n$ is the number of rows, and we consider the length of each barcode to be negligible.
+
+For part 2 luckily the logic carries over so this solution worked in $O(n^2)$ time, where $n$ is the total number of characters.
