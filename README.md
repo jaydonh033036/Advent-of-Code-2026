@@ -45,3 +45,13 @@ Today I formatted the input in two different ways for the different parts, for p
 Today proved to be difficult conceptually, once I figured out the solution it became clear how to implement it. I started by considering a set of length 1 and then comparing this to each of the values in the rest of the barcode, if there were any mismatches I would move on. For a string of length 2, the first place would be the first value at the start of the barcode and the second would be a wildcard, as I compared I filled in any wildcards in the testing pattern. This meant that I could find the solution in $O(n)$ time, where $n$ is the number of rows, and we consider the length of each barcode to be negligible.
 
 For part 2 luckily the logic carries over so this solution worked in $O(n^2)$ time, where $n$ is the total number of characters.
+
+### Day 5
+
+I formatted today's input as a `Vec<Vec<char>>`, where each row in the vector is a command, having it split like this made it easier to understand the commands.
+
+For part 1 I simply looped through all the possible combinations and put each unique one into a vector that is then looped and summed over, this is $O(N^3)$, where $N$ is the number of commands.
+
+Part 2 was more complicated, the way I chose to solve it was to keep two vectors, the visited positions and the to do position, The visited positions was an array of positions I knew were accessible. The to do array was the positions I had reached but had not branched from. They each start with 0 and for each popped value from the to do I checked each value it could go to, to see if it had been visited before or exceeded the digit limit. If it did neither then it was added to the visited and the to do list. This solution has a worst case of $O(V^2 N)$, where $V$ is the total possible digits that the screen can display. This is because we check at most all of the values and require $V$ computations to lookup if the value is used or not.
+
+This solution is the slowest I have made so far and could do with some optimizations, like a boolean map.
